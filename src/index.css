@@ -11,3 +11,42 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4CAF50; /* green */
+  padding: 10px 20px;
+  color: white;
+}
+
+.ul {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 18px;
+}
+
+.cart {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.navbar img {
+  width: 60px;
+  height: auto;
+  margin-right: 10px;
+}
+
+.luxury {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.luxury h3,
+.luxury i {
+  margin: 0;
+  padding: 0;
+  color: white;
+}

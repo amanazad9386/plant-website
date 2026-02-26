@@ -1,0 +1,64 @@
+/* Header.css */
+
+.home-link {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: black;
+}
+
+.cart-container {
+  width: 40px;
+  height: 40px;
+  background-color: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.cart-count {
+  position: absolute;
+  top: 65%;
+  right: 30%;
+  transform: translate(50%, -50%);
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.75rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.layout-container {
+  display: flex;
+  flex-direction: row;
+}
+
+.layout-main {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f7f7f7; /* Or whatever your background is */
+  transition: transform 0.5s ease;
+  padding: 1rem; /* optional */
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem; /* mb-5 equivalent */
+  padding: 0 1rem;
+}
+
+
+
+
+.cart-icon {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
