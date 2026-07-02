@@ -52,7 +52,7 @@ const CartItem = () => {
     };
 
     const handleRemove = (item) => {
-        dispatch(removeItem(item);
+        dispatch(removeItem(item));
     };
 
     const calculateTotalCost = (item) => {
@@ -71,7 +71,7 @@ const CartItem = () => {
                     <div className="cart-item" key={item.name}>
                         <img
                             className="cart-item-image"
-                            src={item.image}
+                            src={item.image_url || item.image}  // ✅ works for both DB and any old data}
                             alt={item.name}
                         />
 
