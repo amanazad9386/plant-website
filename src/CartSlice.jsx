@@ -2,50 +2,83 @@ import { createSlice } from '@reduxjs/toolkit';
 
 export const CartSlice = createSlice({
     name: 'cart',
+
     initialState: {
-        items: [], // Initialize items as an empty array
-        numOfItems: 0 // Number of items multiplied by their quantity
+        items: [],
+        numOfItems: 0
     },
 
     reducers: {
         addItem: (state, action) => {
-            const { name, image, cost } = action.payload;
-            const existingItem = state.items.find(item => item.name === name);
+            const { name, image_url, cost } = action.payload;
+
+            const existingItem = state.items.find(
+                item => item.name === name
+            );
 
             if (existingItem) {
-                // In existing items, quantity is already added as property
-                existingItem.quantity++;
+                existingItem.quantity += 1;
             } else {
-                state.items.push({ name, image, cost, quantity: 1 });
+                state.items.push({
+                    name,
+                    image_url,
+                    cost,
+                    quantity: 1
+                });
             }
 
             state.numOfItems += 1;
         },
 
         removeItem: (state, action) => {
-            const { name, quantity } = action.payload;
-            state.items = state.items.filter(item => item.name !== name);
-            state.numOfItems -= quantity;
+            const { name } = action.payload;
 
-            // Just to be sure... I hate negative numbers
-            if (state.numOfItems < 0) {
-                state.numOfItems = 0;
+            const existingItem = state.items.find(
+                item => item.name === name
+            );
+
+            if (existingItem) {
+                state.numOfItems -= existingItem.quantity;
+
+                state.items = state.items.filter(
+                    item => item.name !== name
+                );
+
+                if (state.numOfItems < 0) {
+                    state.numOfItems = 0;
+                }
             }
         },
 
         updateQuantity: (state, action) => {
             const { name, quantity } = action.payload;
-            const existingItem = state.items.find(item => item.name === name);
+
+            const existingItem = state.items.find(
+                item => item.name === name
+            );
 
             if (existingItem) {
-                const differenceQuantity = quantity - existingItem.quantity;
-                state.numOfItems += differenceQuantity;
+                state.numOfItems =
+                    state.numOfItems -
+                    existingItem.quantity +
+                    quantity;
+
                 existingItem.quantity = quantity;
             }
         },
-    },
+
+        clearCart: (state) => {
+            state.items = [];
+            state.numOfItems = 0;
+        }
+    }
 });
 
-export const { addItem, removeItem, updateQuantity } = CartSlice.actions;
+export const {
+    addItem,
+    removeItem,
+    updateQuantity,
+    clearCart
+} = CartSlice.actions;
 
 export default CartSlice.reducer;

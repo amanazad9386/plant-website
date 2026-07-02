@@ -1,10 +1,16 @@
-// App.js
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import ProductList from './ProductList';
 import CartItem from './CartItem';
 import AboutUs from './AboutUs';
+import Login from './Login';
 import './App.css';
+
+// Protected route — redirect to login if no token
+function PrivateRoute({ children }) {
+  const token = localStorage.getItem('token');
+  return token ? children : <Navigate to="/login" />;
+}
 
 function LandingPage() {
   return (
@@ -29,8 +35,9 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/products" element={<ProductList />} />
-        <Route path="/cart" element={<CartItem />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/products" element={<PrivateRoute><ProductList /></PrivateRoute>} />
+        <Route path="/cart" element={<PrivateRoute><CartItem /></PrivateRoute>} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
